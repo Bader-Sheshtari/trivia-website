@@ -1,3 +1,5 @@
+'use client'
+
 import { STARS_TO_WIN } from '../data/gameData'
 
 interface Props {

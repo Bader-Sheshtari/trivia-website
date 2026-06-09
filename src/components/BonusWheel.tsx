@@ -1,3 +1,5 @@
+'use client'
+
 import { useState } from 'react'
 import { WHEEL_OUTCOMES } from '../data/gameData'
 import type { WheelOutcome } from '../types'

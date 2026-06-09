@@ -1,3 +1,5 @@
+'use client'
+
 import { playSound } from '../utils/sound'
 
 interface Props {

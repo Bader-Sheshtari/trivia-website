@@ -1,3 +1,5 @@
+'use client'
+
 import { LEVELS } from '../data/gameData'
 import type { Level } from '../types'
 

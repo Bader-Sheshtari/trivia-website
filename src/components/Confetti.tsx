@@ -1,3 +1,5 @@
+'use client'
+
 import { useMemo } from 'react'
 
 const COLORS = ['#c9a227', '#0e6b3f', '#f7f1e3', '#3a6e78', '#6b4423', '#e8c969']

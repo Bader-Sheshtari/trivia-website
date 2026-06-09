@@ -1,3 +1,5 @@
+'use client'
+
 import type { PowerCardId, Question, TeamState, TeamIndex, Level } from '../types'
 import { LEVEL_LABEL, STARS_TO_WIN } from '../data/gameData'
 import ScoreBoard from './ScoreBoard'

@@ -1,3 +1,5 @@
+'use client'
+
 import { POWER_CARDS } from '../data/gameData'
 import type { PowerCardId, TeamState } from '../types'
 

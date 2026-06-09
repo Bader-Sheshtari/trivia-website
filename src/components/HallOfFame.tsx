@@ -1,3 +1,5 @@
+'use client'
+
 import { useEffect, useState } from 'react'
 import type { HallOfFameEntry } from '../types'
 import { loadHallOfFame, clearHallOfFame } from '../utils/hallOfFame'
