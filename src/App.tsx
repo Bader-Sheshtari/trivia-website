@@ -21,6 +21,7 @@ import { QUESTIONS_BY_LEVEL } from './data/questions'
 import { buildQuestionQueue, randomItem, shuffle, uid } from './utils/helpers'
 import { playSound, setMuted, isMuted } from './utils/sound'
 import { saveHallOfFameEntry } from './utils/hallOfFame'
+import { fetchApiQuestions } from './utils/triviaApi'
 
 import WelcomeScreen from './components/WelcomeScreen'
 import TeamSetup from './components/TeamSetup'
@@ -93,6 +94,9 @@ export default function App() {
   const [winnerIndex, setWinnerIndex] = useState<TeamIndex | null>(null)
   const [savedToHall, setSavedToHall] = useState(false)
 
+  // تحميل الأسئلة من API
+  const [loadingQuestions, setLoadingQuestions] = useState(false)
+
   const [muted, setMutedState] = useState(isMuted())
 
   const setHost = (msg: string, mood: Mood = 'neutral') => {
@@ -144,7 +148,17 @@ export default function App() {
   }, [])
 
   // ===== بدء اللعبة =====
-  const startGame = (lvl: Level) => {
+  const startGame = async (lvl: Level) => {
+    setLoadingQuestions(true)
+    let questions = QUESTIONS_BY_LEVEL[lvl]
+    try {
+      const apiQuestions = await fetchApiQuestions(lvl, 50)
+      if (apiQuestions.length > 0) questions = apiQuestions
+    } catch {
+      // fall back to local questions silently
+    }
+    setLoadingQuestions(false)
+
     const t: [TeamState, TeamState] = [newTeam(teamNames[0]), newTeam(teamNames[1])]
     setTeams(t)
     setLevel(lvl)
@@ -154,7 +168,7 @@ export default function App() {
     setSavedToHall(false)
     extraTurnRef.current = false
     skipOpponentRef.current = false
-    queueRef.current = buildQuestionQueue(QUESTIONS_BY_LEVEL[lvl], lvl)
+    queueRef.current = buildQuestionQueue(questions, lvl)
     queueIndexRef.current = 0
     setScreen('game')
     setHost(randomItem(HOST_LINES.welcome), 'happy')
@@ -407,6 +421,13 @@ export default function App() {
   // ===== العرض =====
   return (
     <div className="min-h-screen">
+      {loadingQuestions && (
+        <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-kw-green-deep/95 backdrop-blur" dir="rtl">
+          <div className="animate-pulse-strong text-6xl">🎯</div>
+          <p className="mt-4 text-xl font-bold text-kw-gold-light">جارٍ تحميل الأسئلة…</p>
+          <p className="mt-1 text-sm text-kw-cream/60">يتم جلب الأسئلة من قاعدة البيانات</p>
+        </div>
+      )}
       {/* زر كتم الصوت العائم */}
       {screen === 'game' && (
         <button
