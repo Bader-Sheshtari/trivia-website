@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>عيّنة الألوان — تحدّي الدستور</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Tajawal:wght@400;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --green-deep: #052e1c;
+        --green-dark: #0a4429;
+        --green: #0e6b3f;
+        --green-light: #188a52;
+        --gold-dark: #9c7c14;
+        --gold: #c9a227;
+        --gold-light: #e8c969;
+        --wood-deep: #3a2414;
+        --wood: #6b4423;
+        --wood-light: #9a6a3a;
+        --wood-pale: #c9a06b;
+        --teal-deep: #244a52;
+        --teal: #3a6e78;
+        --teal-light: #5a929c;
+        --cream: #f7f1e3;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+      body {
+        font-family: 'Tajawal', sans-serif;
+        color: var(--cream);
+        min-height: 100vh;
+        padding: 24px;
+        background:
+          radial-gradient(circle at 18% 15%, rgba(201,162,39,0.16), transparent 42%),
+          radial-gradient(circle at 82% 22%, rgba(24,138,82,0.18), transparent 45%),
+          radial-gradient(circle at 50% 95%, rgba(58,110,120,0.28), transparent 55%),
+          linear-gradient(165deg, #052e1c 0%, #0a4429 40%, #244a52 90%, #3a2414 130%);
+      }
+      .wrap { max-width: 1000px; margin: 0 auto; }
+      h1 { font-family: 'Cairo'; font-weight: 900; font-size: 34px; text-align: center;
+        background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
+        -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .sub { text-align: center; color: #d8cdb5; margin: 6px 0 26px; font-size: 14px; }
+
+      /* لوحة عيّنات الألوان */
+      .swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 12px; margin-bottom: 30px; }
+      .sw { border-radius: 14px; padding: 14px 10px; text-align: center; border: 1px solid rgba(255,255,255,0.12); }
+      .sw b { display: block; font-size: 12px; }
+      .sw span { font-size: 10px; opacity: 0.75; }
+      .chip { height: 46px; border-radius: 10px; margin-bottom: 8px; box-shadow: inset 0 2px 6px rgba(0,0,0,0.3); }
+
+      .grid2 { display: grid; grid-template-columns: 1fr; gap: 18px; }
+      @media (min-width: 760px) { .grid2 { grid-template-columns: 1fr 1fr; } }
+
+      .panel {
+        border-radius: 18px; padding: 18px;
+        background: linear-gradient(180deg, rgba(58,36,20,0.55), rgba(5,46,28,0.65));
+        border: 1px solid rgba(201,162,39,0.4);
+        box-shadow: inset 0 2px 10px rgba(0,0,0,0.4);
+      }
+      .label { font-size: 12px; color: var(--gold-light); font-weight: 700; margin-bottom: 10px; }
+
+      /* لوحة نتائج */
+      .score { display: flex; gap: 12px; }
+      .team { flex: 1; border-radius: 14px; padding: 12px; border: 1px solid; }
+      .team.a { background: linear-gradient(180deg, var(--green), var(--green-deep)); border-color: rgba(24,138,82,0.6); box-shadow: 0 0 22px rgba(24,138,82,0.4); }
+      .team.b { background: linear-gradient(180deg, var(--wood), var(--wood-deep)); border-color: rgba(201,162,39,0.5); }
+      .team h3 { font-size: 15px; }
+      .pts { display:inline-block; margin-top:6px; background: rgba(0,0,0,0.32); color: var(--gold-light);
+        font-family:'Cairo'; font-weight:900; font-size:20px; padding:2px 12px; border-radius:8px; }
+      .stars { margin-top: 8px; font-size: 14px; letter-spacing: 1px; }
+      .stars .on { color: var(--gold); }
+      .stars .off { color: rgba(255,255,255,0.18); }
+
+      /* بطاقة سؤال */
+      .qcat { display:inline-block; background: rgba(201,162,39,0.2); color: var(--gold-light);
+        font-size: 11px; font-weight: 700; padding: 3px 12px; border-radius: 999px; margin-bottom: 12px; }
+      .q { font-weight: 800; font-size: 17px; text-align: center; margin-bottom: 14px; line-height: 1.7; }
+      .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .opt { display:flex; align-items:center; gap:10px; padding:11px; border-radius:12px; font-weight:700; font-size:14px;
+        border: 2px solid rgba(201,162,39,0.3); background: rgba(106,68,35,0.35); cursor: pointer; transition: .15s; }
+      .opt:hover { border-color: var(--gold); background: rgba(201,162,39,0.16); transform: translateY(-1px); }
+      .opt .k { width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;
+        background: var(--teal-deep); color: var(--gold-light); font-weight:900; font-size:14px;
+        border:1px solid rgba(90,146,156,0.5); }
+      .timer { width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+        font-family:'Cairo';font-weight:900;font-size:26px;color:var(--cream);
+        background: conic-gradient(var(--teal-light) 70%, rgba(255,255,255,0.08) 70%);
+        box-shadow: 0 0 20px rgba(58,110,120,0.55); }
+      .timer span { width:50px;height:50px;border-radius:50%;background:var(--green-deep);
+        display:flex;align-items:center;justify-content:center;color:var(--teal-light); }
+      .opt.correct { border-color: var(--green-light); background: rgba(24,138,82,0.32); box-shadow: 0 0 18px rgba(24,138,82,0.6); }
+
+      .btns { display:flex; gap:12px; justify-content:center; margin-top:26px; flex-wrap:wrap; }
+      .btn-gold { font-family:'Cairo'; font-weight:900; font-size:17px; color:#2a1c06; border:none; cursor:pointer;
+        padding: 13px 30px; border-radius: 14px; background: linear-gradient(180deg, var(--gold-light), var(--gold-dark));
+        box-shadow: 0 0 22px rgba(201,162,39,0.5); }
+      .btn-wood { font-weight:800; font-size:15px; color: var(--cream); cursor:pointer;
+        padding: 12px 24px; border-radius: 14px; background: linear-gradient(180deg, var(--wood-light), var(--wood-deep));
+        border: 1px solid rgba(201,162,39,0.4); }
+      .btn-ghost { font-weight:800; font-size:15px; color: var(--cream); cursor:pointer; background: transparent;
+        padding: 11px 22px; border-radius: 14px; border: 2px solid rgba(201,162,39,0.55); }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>عيّنة الألوان الجديدة</h1>
+      <p class="sub">أخضر برلماني · ذهبي · بنّي خشبي — معاينة فقط قبل التطبيق</p>
+
+      <!-- عيّنات الألوان -->
+      <div class="swatches">
+        <div class="sw"><div class="chip" style="background:#0e6b3f"></div><b>أخضر</b><span>#0e6b3f</span></div>
+        <div class="sw"><div class="chip" style="background:#052e1c"></div><b>أخضر غامق</b><span>#052e1c</span></div>
+        <div class="sw"><div class="chip" style="background:#c9a227"></div><b>ذهبي</b><span>#c9a227</span></div>
+        <div class="sw"><div class="chip" style="background:#e8c969"></div><b>ذهبي فاتح</b><span>#e8c969</span></div>
+        <div class="sw"><div class="chip" style="background:#6b4423"></div><b>بنّي خشبي</b><span>#6b4423</span></div>
+        <div class="sw"><div class="chip" style="background:#9a6a3a"></div><b>خشبي فاتح</b><span>#9a6a3a</span></div>
+        <div class="sw"><div class="chip" style="background:#3a6e78"></div><b>أزرق المقاعد</b><span>#3a6e78</span></div>
+        <div class="sw"><div class="chip" style="background:#244a52"></div><b>أزرق غامق</b><span>#244a52</span></div>
+        <div class="sw"><div class="chip" style="background:#f7f1e3"></div><b style="color:#3a2414">كريمي</b><span style="color:#5c3a1e">#f7f1e3</span></div>
+      </div>
+
+      <div class="grid2">
+        <!-- لوحة النتائج -->
+        <div class="panel">
+          <div class="label">لوحة النتائج</div>
+          <div class="score">
+            <div class="team a">
+              <h3>الفريق الأخضر</h3>
+              <div class="pts">400</div>
+              <div class="stars"><span class="on">★★★★</span><span class="off">★★★★★★★★★★★</span></div>
+            </div>
+            <div class="team b">
+              <h3>الفريق الذهبي</h3>
+              <div class="pts">300</div>
+              <div class="stars"><span class="on">★★★</span><span class="off">★★★★★★★★★★★★</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- أزرار + مؤقت -->
+        <div class="panel">
+          <div class="label">الأزرار والمؤقت</div>
+          <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap; justify-content:center;">
+            <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
+              <div class="timer"><span>14</span></div>
+              <small style="font-size:11px;color:#bcd2d6">المؤقت (أزرق)</small>
+            </div>
+            <div class="btns" style="margin-top:0">
+              <button class="btn-gold">ابدأ اللعبة 🎮</button>
+              <button class="btn-wood">قاعة المشاهير</button>
+              <button class="btn-ghost">رجوع</button>
+            </div>
+          </div>
+          <div style="margin-top:16px; text-align:center; font-size:13px; color:#d8cdb5">
+            خلفية بتدرّج أخضر ← أزرق المقاعد ← خشبي مع إضاءة ذهبية
+          </div>
+        </div>
+      </div>
+
+      <!-- بطاقة سؤال -->
+      <div class="panel" style="margin-top:18px">
+        <div class="label">بطاقة السؤال</div>
+        <div style="text-align:center"><span class="qcat">مواد الدستور</span></div>
+        <div class="q">في أي عام صدر دستور دولة الكويت؟</div>
+        <div class="opts">
+          <div class="opt correct"><span class="k">أ</span> 1962 ✅</div>
+          <div class="opt"><span class="k">ب</span> 1961</div>
+          <div class="opt"><span class="k">ج</span> 1963</div>
+          <div class="opt"><span class="k">د</span> 1965</div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

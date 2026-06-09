@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    margin: 0;
+    font-family: 'Tajawal', 'Cairo', system-ui, sans-serif;
+    background: #052e1c;
+    color: #f7f1e3;
+    overflow-x: hidden;
+  }
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0a4429;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #c9a227;
+    border-radius: 6px;
+  }
+}
+
+@layer components {
+  /* Reusable luxurious gold-bordered panel */
+  .panel {
+    @apply rounded-2xl border border-kw-gold/40 bg-kw-wood/60 backdrop-blur-md shadow-inner-panel;
+  }
+
+  .gold-text {
+    background: linear-gradient(135deg, #e8c969, #c9a227);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .btn-primary {
+    @apply rounded-xl bg-gradient-to-b from-kw-gold-light to-kw-gold px-8 py-4 text-lg font-bold text-kw-wood-deep shadow-glow-gold transition-all duration-200 hover:brightness-110 hover:scale-[1.03] active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:scale-100;
+  }
+
+  .btn-ghost {
+    @apply rounded-xl border-2 border-kw-gold/60 bg-transparent px-6 py-3 font-bold text-kw-cream transition-all duration-200 hover:bg-kw-gold/15 active:scale-95;
+  }
+
+  /* Decorative electronic scoreboard digits */
+  .digital {
+    font-family: 'Cairo', monospace;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.05em;
+  }
+}
+
+/* Animated background grid / lights used on welcome and board */
+.bg-parliament {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(201, 162, 39, 0.12), transparent 40%),
+    radial-gradient(circle at 80% 30%, rgba(14, 122, 72, 0.18), transparent 45%),
+    radial-gradient(circle at 50% 90%, rgba(58, 110, 120, 0.5), transparent 55%),
+    linear-gradient(160deg, #052e1c 0%, #0a4429 40%, #244a52 100%);
+}
+
+.bg-stage {
+  background:
+    radial-gradient(ellipse at 50% -10%, rgba(201, 162, 39, 0.18), transparent 50%),
+    radial-gradient(circle at 85% 80%, rgba(58, 110, 120, 0.25), transparent 50%),
+    linear-gradient(180deg, #0a4429 0%, #052e1c 55%, #3a2414 100%);
+}
+
+/* Star (constitution document) shimmer line */
+.shimmer-line {
+  background: linear-gradient(90deg, transparent, rgba(201, 162, 39, 0.5), transparent);
+  background-size: 200% 100%;
+}
